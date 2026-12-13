@@ -96,6 +96,29 @@ module IalaFetcher
     "General Assembly" => "IALA General Assembly",
   }.freeze
 
+  # Canonical org-units register URIs (relaton/data-sdo-metadata
+  # organizations/iala/, relaton/relaton#681). ENAV, e-NAV and DTEC resolve
+  # to one unit record (iala/dtec, carrying the Council's 78th-session
+  # renaming event); a subdivision's unit_ref names the unit as written, and
+  # the register resolves the alias.
+  COMMITTEE_UNITS = {
+    "ARM"              => { ref: "https://relaton.org/units/iala/arm",              scheme: "iala-committee" },
+    "AtoN"             => { ref: "https://relaton.org/units/iala/arm",              scheme: "iala-committee" },
+    "ENG"              => { ref: "https://relaton.org/units/iala/eng",              scheme: "iala-committee" },
+    "DTEC"             => { ref: "https://relaton.org/units/iala/dtec",             scheme: "iala-committee" },
+    "ENAV"             => { ref: "https://relaton.org/units/iala/dtec",             scheme: "iala-committee" },
+    "e-NAV"            => { ref: "https://relaton.org/units/iala/dtec",             scheme: "iala-committee" },
+    "VTS"              => { ref: "https://relaton.org/units/iala/vts",              scheme: "iala-committee" },
+    "Council"          => { ref: "https://relaton.org/units/iala/council",          scheme: "iala-abbreviation" },
+    "Secretariat"      => { ref: "https://relaton.org/units/iala/secretariat",      scheme: nil },
+    "General Assembly" => { ref: "https://relaton.org/units/iala/general-assembly", scheme: nil },
+  }.freeze
+
+  # WooCommerce "Committee" values that are NOT committees
+  # (relaton/relaton#681): kept in ext.committee as the store states them,
+  # never emitted as committee authors.
+  NON_COMMITTEES = ["EEP", "AIS", "Pre-Conference Seminar"].freeze
+
   # Cover-page label → doctype vocabulary. The cover-page OCR uses these
   # to set ext.doctype.content when the listing page didn't.
   COVER_LABEL_TO_DOCTYPE = {

@@ -87,4 +87,37 @@ RSpec.describe IalaFetcher::PublicationFetcher, "#emit_group" do
     # Cover not processed (--pdfs off); title is the product-page h1.
     expect(work["title"].first["content"]).to eq("S1070 Information Services")
   end
+
+  describe "#contributors (relaton/relaton#681 committee unit refs)" do
+    it "links a register committee to its canonical unit record" do
+      list = fetcher.send(:contributors, "DTEC", "standard",
+                          date: Date.new(2020, 1, 1))
+      author = list.find do |c|
+        c["role"].first["type"] == "author"
+      end
+      sub = author["organization"]["subdivision"].first
+      expect(sub["name"].first["content"]).to eq("Digital Technologies Committee")
+      expect(sub["unit_ref"]).to eq(
+        "ref" => "https://relaton.org/units/iala/dtec",
+        "scheme" => "iala-committee",
+        "notation" => "DTEC",
+        "at" => "2020-01-01",
+      )
+    end
+
+    it "keeps the historical e-NAV notation and resolves it to the DTEC unit" do
+      list = fetcher.send(:contributors, "e-NAV", "standard")
+      author = list.find { |c| c["role"].first["type"] == "author" }
+      sub = author["organization"]["subdivision"].first
+      expect(sub["unit_ref"]["ref"]).to eq("https://relaton.org/units/iala/dtec")
+      expect(sub["unit_ref"]["notation"]).to eq("e-NAV")
+      expect(sub["unit_ref"]).not_to have_key("at")
+    end
+
+    it "drops the committee author for a store value that is not a committee" do
+      list = fetcher.send(:contributors, "EEP", "standard")
+      expect(list.length).to eq(1)
+      expect(list.first["role"].first["type"]).to eq("publisher")
+    end
+  end
 end

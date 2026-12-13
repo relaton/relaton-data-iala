@@ -37,6 +37,11 @@ contributor:
     subdivision:
     - name:
       - content: Vessel Traffic Services Committee
+      unit_ref:
+        ref: https://relaton.org/units/iala/vts
+        scheme: iala-committee
+        notation: VTS
+        at: '2016-10-11'
     abbreviation:
       content: IALA
 version:

@@ -22,18 +22,6 @@ contributor:
     - content: International Organization for Marine Aids to Navigation
     abbreviation:
       content: IALA
-- role:
-  - type: author
-    description:
-    - content: committee
-  organization:
-    name:
-    - content: International Organization for Marine Aids to Navigation
-    subdivision:
-    - name:
-      - content: AIS
-    abbreviation:
-      content: IALA
 version:
 - content: '2009-12-01'
 language:
