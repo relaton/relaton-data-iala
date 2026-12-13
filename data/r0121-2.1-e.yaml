@@ -36,6 +36,11 @@ contributor:
     subdivision:
     - name:
       - content: e-Navigation Committee
+      unit_ref:
+        ref: https://relaton.org/units/iala/dtec
+        scheme: iala-committee
+        notation: ENAV
+        at: '2001-06-13'
     abbreviation:
       content: IALA
 version:

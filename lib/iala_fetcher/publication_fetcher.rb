@@ -245,7 +245,7 @@ module IalaFetcher
           "primary" => true,
         }],
         "docnumber" => docnumber_for(work_docid),
-        "contributor" => contributors(committee, group.work_doctype),
+        "contributor" => contributors(committee, group.work_doctype, date: date),
         "language" => titles.map { |t| t["language"] }.uniq,
         "script" => scripts_for(group),
         "status" => { "stage" => { "content" => "in-force" } },
@@ -289,7 +289,7 @@ module IalaFetcher
           "primary" => true,
         }],
         "docnumber" => docnumber_for(instance_docid),
-        "contributor" => contributors(detail&.committee, group.work_doctype),
+        "contributor" => contributors(detail&.committee, group.work_doctype, date: date),
         "language" => [lang.to_s],
         "script" => [script_for_language(lang.to_s)],
         "status" => { "stage" => { "content" => "in-force" } },
@@ -443,18 +443,26 @@ module IalaFetcher
       nil
     end
 
-    def contributors(committee_code, _doctype)
+    def contributors(committee_code, _doctype, date: nil)
       list = [IalaFetcher.iala_publisher_contributor]
-      if committee_code && !committee_code.empty?
-        committee_name = IalaFetcher::COMMITTEES.fetch(committee_code.to_s) do |code|
-          warn "    Unknown committee: #{code}"
-          code
+      code = committee_code.to_s
+      if !code.empty? && !IalaFetcher::NON_COMMITTEES.include?(code)
+        committee_name = IalaFetcher::COMMITTEES.fetch(code) do |unknown|
+          warn "    Unknown committee: #{unknown}"
+          unknown
+        end
+        subdivision = { "name" => [{ "content" => committee_name }] }
+        if (unit = IalaFetcher::COMMITTEE_UNITS[code])
+          unit_ref = { "ref" => unit[:ref], "notation" => code }
+          unit_ref["scheme"] = unit[:scheme] if unit[:scheme]
+          unit_ref["at"] = date.iso8601 if date
+          subdivision["unit_ref"] = unit_ref
         end
         list << {
           "role" => [{ "type" => "author", "description" => [{ "content" => "committee" }] }],
           "organization" => {
             "name" => [{ "content" => IalaFetcher::IALA_NAME }],
-            "subdivision" => [{ "name" => [{ "content" => committee_name }] }],
+            "subdivision" => [subdivision],
             "abbreviation" => { "content" => IalaFetcher::IALA_ABBR },
           },
         }

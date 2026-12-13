@@ -32,6 +32,11 @@ contributor:
     subdivision:
     - name:
       - content: Digital Technologies Committee
+      unit_ref:
+        ref: https://relaton.org/units/iala/dtec
+        scheme: iala-committee
+        notation: DTEC
+        at: '2024-12-13'
     abbreviation:
       content: IALA
 version:

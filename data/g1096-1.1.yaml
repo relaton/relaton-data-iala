@@ -33,6 +33,11 @@ contributor:
     subdivision:
     - name:
       - content: AtoN Requirements and Management Committee
+      unit_ref:
+        ref: https://relaton.org/units/iala/arm
+        scheme: iala-committee
+        notation: ARM
+        at: '2013-05-31'
     abbreviation:
       content: IALA
 version:

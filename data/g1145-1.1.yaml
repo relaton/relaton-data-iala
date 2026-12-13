@@ -32,6 +32,11 @@ contributor:
     subdivision:
     - name:
       - content: Engineering and Sustainability Committee
+      unit_ref:
+        ref: https://relaton.org/units/iala/eng
+        scheme: iala-committee
+        notation: ENG
+        at: '2019-06-21'
     abbreviation:
       content: IALA
 version:
