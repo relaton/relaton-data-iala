@@ -1,9 +1,9 @@
 {
   "repository": "relaton/relaton-data-iala",
   "workflow": "Crawler",
-  "run_id": "51836939189",
+  "run_id": "51990941276",
   "run_attempt": "1",
-  "source_revision": "91901db7ceed5c1ca4935e9d5e78533a31f47309",
+  "source_revision": "9909c2f04707bf916663e53d2d7d5aebba447b89",
   "crawler": "bundle exec relaton-fetch iala",
-  "crawled_at": "2026-12-25T19:33:10Z"
+  "crawled_at": "2026-12-26T18:38:23Z"
 }
